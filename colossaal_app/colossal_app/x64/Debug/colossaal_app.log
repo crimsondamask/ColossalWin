@@ -1,10 +1,5 @@
-﻿  HmiWidgets.cpp
-C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\shared\minwindef.h(130,9): warning C4005: 'APIENTRY': macro redefinition
-  (compiling source file 'HmiWidgets.cpp')
-      C:\Users\Admin\Desktop\code\colossal_cpp\colossal_cpp\imgui\GLFW\glfw3.h(98,11):
-      see previous definition of 'APIENTRY'
-  
-C:\Users\Admin\Desktop\code\colossal-740848fa89\colossaal_app\HmiWidgets.cpp(126,1): warning C4715: 'NumericFieldWidget::draw': not all control paths return a value
+﻿LINK : warning LNK4067: ambiguous entry point; selected 'mainCRTStartup'
+LINK : warning LNK4098: defaultlib 'MSVCRT' conflicts with use of other libs; use /NODEFAULTLIB:library
   colossaal_app.vcxproj -> C:\Users\Admin\Desktop\code\colossal-740848fa89\colossaal_app\x64\Debug\colossal_app.exe
   'pwsh.exe' is not recognized as an internal or external command,
   operable program or batch file.

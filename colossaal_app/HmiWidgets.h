@@ -7,6 +7,7 @@
 #include <filesystem>
 #include <fstream>
 #include "../colossal_cpp/link.h"
+#include "../colossal_cpp/data_buffer.h"
 
 enum class HmiWidgetType
 {
@@ -35,15 +36,33 @@ class NumericFieldWidget
 {
 public:
 	NumericFieldWidget() = default;
-	NumericFieldWidget(int linkId, int tagId, ImFont* font, Link* links);
+	NumericFieldWidget(int linkId, int tagId, ImFont* font, Link* links, std::string tagText, std::string unit);
 	bool draw(ImVec2 windowCursor, float posx, float posy, float width, float height);
 	
 	std::string text;
+	std::string tagText;
+	std::string unit;
 	int linkId;
 	int tagId;
 	ImFont* font;
 	Link* links;
 };
+
+class PushButtonWidget
+{
+public:
+	PushButtonWidget() = default;
+	PushButtonWidget(int linkId, int tagId, Link* uiBuffers, Link* links, ConfigUpdate* tagWritePtr, std::string text);
+	bool draw(ImVec2 windowCursor, float posx, float posy, float width, float height);
+	
+	std::string text;
+	int linkId;
+	int tagId;
+	Link* uiBuffers;
+	Link* links;
+	ConfigUpdate* tagWritePtr;
+};
+
 class TextWidget
 {
 public:
@@ -64,7 +83,7 @@ public:
 	HmiWidget(ImageWidget imgWidget, float posx, float posy, float width, float height, int id);
 	HmiWidget(TextWidget txtWidget, float posx, float posy, float width, float height, int id);
 	HmiWidget(NumericFieldWidget numFieldWidget, float posx, float posy, float width, float height, int id);
-	//HmiWidget(NumericFieldWidget numFieldWidget, float posx, float posy, float width, float height, int id);
+	HmiWidget(PushButtonWidget pushButtonWidget, float posx, float posy, float width, float height, int id);
 	bool draw(ImVec2 windowCursor);
 private:
 	int id;
@@ -77,6 +96,7 @@ private:
 	ImageWidget imageConfig;
 	TextWidget textConfig;
 	NumericFieldWidget numFieldConfig;
+	PushButtonWidget pushButtonConfig;
 
 };
 

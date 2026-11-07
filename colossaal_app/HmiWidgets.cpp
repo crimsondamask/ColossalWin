@@ -1,8 +1,5 @@
 #include "HmiWidgets.h"
-
-
-
-
+#include "../colossal_cpp/data_buffer.h"
 
 bool loadTextureFromMemory(const void* data, size_t data_size, GLuint* out_texture, int* out_width, int* out_height)
 {
@@ -73,7 +70,8 @@ bool ImageWidget::setTexture()
 }
 
 
-NumericFieldWidget::NumericFieldWidget(int linkId, int tagId, ImFont* font, Link* links) : linkId(linkId), tagId(tagId), font(font), links(links)
+NumericFieldWidget::NumericFieldWidget(int linkId, int tagId, ImFont* font, Link* links, std::string tagText, std::string unit) : linkId(linkId), tagId(tagId), font(font), links(links),
+tagText(tagText), unit(unit)
 {
 }
 
@@ -97,8 +95,22 @@ bool NumericFieldWidget::draw(ImVec2 windowCursor, float posx, float posy, float
 	default: this->text = std::format("N/A"); break;
 	}
 	
-	ImVec2 minPos = ImVec2(px, py);
-	ImVec2 maxPos = ImVec2(px + width, py + height);
+	ImGui::PushFont(font);
+	ImVec2 tagSize = ImGui::CalcTextSize(this->tagText.c_str());
+	ImGui::PopFont();
+	
+	ImVec2 tagMinPos = ImVec2(px, py);
+	ImVec2 tagMaxPos = ImVec2(px + tagSize.x + 10.0f, py + tagSize.y + 5.0f);
+	
+	ImGui::GetWindowDrawList()->AddRectFilled(tagMinPos, tagMaxPos, IM_COL32(200, 200, 200, 255), 0.0f);
+	ImGui::GetWindowDrawList()->AddRect(tagMinPos, tagMaxPos, IM_COL32(0, 0, 0, 255), 0.0f, 0, 5.0f);
+	
+	ImVec2 tagPos = ImVec2(px + 5.0f, py + 2.5f);
+	
+	ImGui::GetWindowDrawList()->AddText(this->font, this->font->FontSize, tagPos, IM_COL32_BLACK, this->tagText.c_str());
+	
+	ImVec2 minPos = ImVec2(px, py + tagSize.y + 10.0f);
+	ImVec2 maxPos = ImVec2(px + width, py + tagSize.y + 10.0f + height);
 	
 	if (links[linkId].is_error)
 	{
@@ -120,7 +132,7 @@ bool NumericFieldWidget::draw(ImVec2 windowCursor, float posx, float posy, float
 	ImVec2 textSize = ImGui::CalcTextSize(this->text.c_str());
 	ImGui::PopFont();
 	
-	ImVec2 textPos = ImVec2(px + (width - textSize.x) * 0.5f, py + (height - textSize.y) * 0.5f);
+	ImVec2 textPos = ImVec2(px + (width - textSize.x) * 0.5f, py + 10.0f + tagSize.y + (height - textSize.y) * 0.5f);
 	ImGui::GetWindowDrawList()->AddText(this->font, this->font->FontSize, textPos, IM_COL32_WHITE, this->text.c_str());
 	
 }
@@ -173,6 +185,17 @@ HmiWidget::HmiWidget(NumericFieldWidget numFieldWidget, float posx, float posy, 
 	this->posy = posy;
 }
 
+HmiWidget::HmiWidget(PushButtonWidget pushButtonWidget, float posx, float posy, float width, float height, int id)
+{
+	this->widgetType = HmiWidgetType::PushButton;
+	this->pushButtonConfig = pushButtonWidget;
+	this->id = id;
+	this->height = height;
+	this->width = width;
+	this->posx = posx;
+	this->posy = posy;
+}
+
 
 TextWidget::TextWidget(std::string text, int r, int g, int b, ImFont* font) : text(text), r(r), g(g), b(b), font(font)
 {
@@ -193,6 +216,49 @@ bool HmiWidget::draw(ImVec2 windowCursor)
 	case HmiWidgetType::Image: imageConfig.draw(windowCursor, posx, posy, width, height); break;
 	case HmiWidgetType::Text: textConfig.draw(windowCursor, posx, posy); break;
 	case HmiWidgetType::NumericField: numFieldConfig.draw(windowCursor, posx, posy, width, height); break;
+	case HmiWidgetType::PushButton: pushButtonConfig.draw(windowCursor, posx, posy, width, height); break;
 	}
 	return true;
+}
+
+PushButtonWidget::PushButtonWidget(int linkId, int tagId, Link* uiBuffers, Link* links, ConfigUpdate* tagWritePtr, std::string text) : linkId(linkId), tagId(tagId), uiBuffers(uiBuffers), links(links),
+tagWritePtr(tagWritePtr), text(text)
+{
+}
+bool PushButtonWidget::draw(ImVec2 windowCursor, float posx, float posy, float width, float height)
+{
+	if (linkId < 0 || linkId > N_DEVICES || tagId < 0 || tagId > N_CHANNELS)
+	{
+		return false;
+	}
+	
+	float px = windowCursor.x + posx ;
+	float py = windowCursor.y + posy;
+	
+	Tag tag = links[linkId].tags[tagId];
+	
+	if (tag.value_type != CL_VALUE_BOOL)
+	{
+		return false;
+	}
+	
+	ImVec2 originalCursor = ImGui::GetCursorPos();
+	
+	ImGui::SetCursorPos(ImVec2(posx, posy));
+	
+	if (ImGui::Button(this->text.c_str(), ImVec2(width, height)))
+	{
+		
+		uiBuffers[linkId].tags[tagId].value_to_write.bool_value = !links[linkId].tags[tagId].tag_value.bool_value;
+		
+		if (config_update_put(&this->tagWritePtr[linkId], uiBuffers, false, true, tagId))
+		{
+		}
+
+	}
+	
+	ImGui::SetCursorPos(originalCursor);
+	
+	return true;
+
 }

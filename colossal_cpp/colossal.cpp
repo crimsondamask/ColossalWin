@@ -696,8 +696,15 @@ static void ui_tag_window(size_t link_count, Link links[], Link ui_link_buffers[
 			}
 			break;
 		case VALUE_BOOL:
-			if (ImGui::Checkbox("Value to Write", &ui_buffer->tags[*selected_tag_index].value_to_write.bool_value))
+			if (ImGui::Button("ON"))
 			{
+				ui_buffer->tags[*selected_tag_index].value_to_write.bool_value = true;
+				config_edit_flags[selected_link_index] |= CONFIG_EDIT_CHANNEL_CONFIG;
+			}
+			ImGui::SameLine();
+			if (ImGui::Button("OFF"))
+			{
+				ui_buffer->tags[*selected_tag_index].value_to_write.bool_value = false;
 				config_edit_flags[selected_link_index] |= CONFIG_EDIT_CHANNEL_CONFIG;
 			}
 			break;
@@ -1759,7 +1766,7 @@ int main(int, char**)
 	ImFont* regular_font = io.Fonts->AddFontFromFileTTF("c:\\Windows\\Fonts\\segoeui.ttf", 18.0);
 	// ImFont *regular_font = io.Fonts->AddFontFromFileTTF("./plex.ttf", 18.0);
 	// Font to use for the HMI display of tags.
-	ImFont* display_font = io.Fonts->AddFontFromFileTTF("c:\\Windows\\Fonts\\arial.ttf", 24.0);
+	ImFont* display_font = io.Fonts->AddFontFromFileTTF("c:\\Windows\\Fonts\\arial.ttf", 22.0);
 #else
 
 	ImFont* regular_font = io.Fonts->AddFontFromFileTTF("./plex.ttf", 16.0);
@@ -2015,29 +2022,38 @@ int main(int, char**)
 
 	ImageWidget overviewImageWidget("./HmiData/overview.png");
 	overviewImageWidget.setTexture();
-	HmiWidget overviewWidget(overviewImageWidget, 0.0f, 100.0f, 1920.0f, 1080.0f, 1);
+	HmiWidget overviewWidget(overviewImageWidget, 0.0f, 0.0f, 1920.0f, 1080.0f, 1);
 	
 	std::string txt = ("STEP OVERVIEW");
 	TextWidget textWidgetConfig(txt, 0, 0, 0, display_font);
-	HmiWidget textWidget(textWidgetConfig, 900.0f, 40.0f, 200.0f, 60.0f, 2);
+	HmiWidget textWidget(textWidgetConfig, 100.0f, 40.0f, 200.0f, 60.0f, 2);
 	
-	NumericFieldWidget numFieldConfigP1(0, 0, display_font, links);
-	HmiWidget numFieldWidgetP1(numFieldConfigP1, 160.0f, 485.0f, 100.0f, 30.0f, 3);
+	NumericFieldWidget numFieldConfigP1(0, 0, display_font, links, std::string("P1 Status"), std::string(""));
+	HmiWidget numFieldWidgetP1(numFieldConfigP1, 160.0f, 385.0f, 100.0f, 30.0f, 3);
 	
-	NumericFieldWidget numFieldConfigP2(0, 1, display_font, links);
-	HmiWidget numFieldWidgetP2(numFieldConfigP2, 280.0f, 485.0f, 100.0f, 30.0f, 3);
+	NumericFieldWidget numFieldConfigP2(0, 1, display_font, links, std::string("P2 Status"), std::string(""));
+	HmiWidget numFieldWidgetP2(numFieldConfigP2, 280.0f, 385.0f, 100.0f, 30.0f, 4);
 	
-	NumericFieldWidget numFieldConfigP3(0, 2, display_font, links);
-	HmiWidget numFieldWidgetP3(numFieldConfigP3, 400.0f, 485.0f, 100.0f, 30.0f, 3);
+	NumericFieldWidget numFieldConfigP3(0, 2, display_font, links, std::string("P3 Status"), std::string(""));
+	HmiWidget numFieldWidgetP3(numFieldConfigP3, 400.0f, 385.0f, 100.0f, 30.0f, 5);
 	
-	NumericFieldWidget numFieldConfigP1nStarts(0, 3, display_font, links);
-	HmiWidget numFieldWidgetP1nStarts(numFieldConfigP1nStarts, 160.0f, 385.0f, 100.0f, 30.0f, 3);
+	NumericFieldWidget numFieldConfigP1nStarts(0, 3, display_font, links, std::string("P1 Starts"), std::string(""));
+	HmiWidget numFieldWidgetP1nStarts(numFieldConfigP1nStarts, 160.0f, 270.0f, 100.0f, 30.0f, 6);
 	
-	NumericFieldWidget numFieldConfigP2nStarts(0, 4, display_font, links);
-	HmiWidget numFieldWidgetP2nStarts(numFieldConfigP2nStarts, 280.0f, 385.0f, 100.0f, 30.0f, 3);
+	NumericFieldWidget numFieldConfigP2nStarts(0, 4, display_font, links, std::string("P2 Starts"), std::string(""));
+	HmiWidget numFieldWidgetP2nStarts(numFieldConfigP2nStarts, 280.0f, 270.0f, 100.0f, 30.0f, 7);
 	
-	NumericFieldWidget numFieldConfigP3nStarts(0, 5, display_font, links);
-	HmiWidget numFieldWidgetP3nStarts(numFieldConfigP3nStarts, 400.0f, 385.0f, 100.0f, 30.0f, 3);
+	NumericFieldWidget numFieldConfigP3nStarts(0, 5, display_font, links, std::string("P3 Starts"), std::string(""));
+	HmiWidget numFieldWidgetP3nStarts(numFieldConfigP3nStarts, 400.0f, 270.0f, 100.0f, 30.0f, 8);
+	
+	PushButtonWidget p1AutoButton(0, 6, ui_link_buffers, links, config_update, std::string("P1 AUTO"));
+	HmiWidget p1AutoButtonWidget(p1AutoButton, 170.0f, 480.0f, 100.0f, 30.0f, 9);
+	
+	PushButtonWidget p2AutoButton(0, 7, ui_link_buffers, links, config_update, std::string("P2 AUTO"));
+	HmiWidget p2AutoButtonWidget(p2AutoButton, 290.0f, 480.0f, 100.0f, 30.0f, 10);
+	
+	PushButtonWidget p3AutoButton(0, 8, ui_link_buffers, links, config_update, std::string("P3 AUTO"));
+	HmiWidget p3AutoButtonWidget(p3AutoButton, 410.0f, 480.0f, 100.0f, 30.0f, 11);
 	
 	std::vector<HmiWidget> overviewWidgets;
 	overviewWidgets.push_back(overviewWidget);
@@ -2048,6 +2064,9 @@ int main(int, char**)
 	overviewWidgets.push_back(numFieldWidgetP1nStarts);
 	overviewWidgets.push_back(numFieldWidgetP2nStarts);
 	overviewWidgets.push_back(numFieldWidgetP3nStarts);
+	overviewWidgets.push_back(p1AutoButtonWidget);
+	overviewWidgets.push_back(p2AutoButtonWidget);
+	overviewWidgets.push_back(p3AutoButtonWidget);
 
 	// Load alarms configuration from JSON file.
 	if (!alarms.loadJsonAlarms("./alarms.json"))

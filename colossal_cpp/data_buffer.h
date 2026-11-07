@@ -1,3 +1,4 @@
+#pragma once
 #include "link.h"
 #include "mb_device.h"
 #include <stdbool.h>

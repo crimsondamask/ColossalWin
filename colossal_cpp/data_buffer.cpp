@@ -1,3 +1,4 @@
+#pragma once
 #include "data_buffer.h"
 #include "link.h"
 #include <ctime>

@@ -144,6 +144,108 @@
             "start_bit": 0
           }
         }
+      },
+      {
+        "name": "P1_Auto",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 1,
+          "bit": 0,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+      {
+        "name": "P2_Auto",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 1,
+          "bit": 1,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+      {
+        "name": "P3_Auto",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 1,
+          "bit": 2,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+      {
+        "name": "Degr_ESD",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 11,
+          "bit": 0,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+
+        }
+      },
+      {
+        "name": "Degr_Reset",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 11,
+          "bit": 1,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+
+        }
       }
 
     ]
