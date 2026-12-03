@@ -23,8 +23,8 @@
 #define URL_BUF_LEN 256
 #define TOKEN_BUF_LEN 256
 
-#define N_CHANNELS 50
-#define N_DEVICES 3
+#define N_CHANNELS 200
+#define N_DEVICES 2
 #define N_TAG_DISPLAYS 5
 #define TAG_DISPLAY_PERIOD 300
 #define PLOT_BUFFER_SIZE 21600

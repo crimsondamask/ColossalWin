@@ -1,211 +1,1719 @@
 [
   {
-    "name": "PLC_0",
-    "tk": "PL",
-    "protocol": 1,
-    "url": "http://127.0.0.1:8181/api/v3/write_lp?db=colossal&precision=second",
-    "token": "apiv3_VJSoTa7OaIRjYXweq0kNJY2gA2UlVcqh-knb8oOJoSpuU3QFfqrtlZk5NvJ-xviVJz8Pp0bSkjntbdBqGHFUKQ",
+    "name": "PLC_TCP",
+    "tk": "LK0:",
+    "protocol": 0,
     "logging": 0,
     "link_config": {
       "mb_tcp_config": {
-        "ip": "127.0.0.1",
+        "ip": "192.168.0.1",
         "port": 5502
       },
       "mb_serial_config": {
         "serial_port": "COM3",
-	"slave": 1,
         "baudrate": 9600,
         "parity": "N"
       },
       "eip_config": {
-        "ip": "192.168.1.10"
+        "ip": "192.168.1.11",
+        "path": "1.0"
       },
       "s7_config": {
-        "ip": "192.168.0.1",
+        "ip": "192.168.1.12",
         "rack": 0,
         "slot": 1
       }
     },
     "tags": [
       {
-        "name": "PIT-0001",
-        "description": "Configured tag.",
-        "unit": "BARG",
-        "enabled": 1,
-        "logged": 1,
-        "value_type": 0,
+        "name": "PompeRelevage_1_Status",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
         "tag_address": {
-          "mb_address": 8,
+          "mb_address": 0,
+          "bit":  0,
           "ab_address": {
-            "tag": "AB_TAG"
+            "tag": "Temperature"
           },
           "s7_address": {
-            "db": 5,
-            "start": 12,
+            "db": 1,
+            "start": 0,
             "start_bit": 0
           }
         }
       },
       {
-        "name": "PIT-0002",
-        "description": "Configured tag.",
-        "unit": "BARG",
-        "enabled": 1,
-        "logged": 1,
-        "value_type": 1,
+        "description": " ",
+        "enabled": true,
+        "logged": true,
+        "name": "PompeRelevage_1_Ready",
+        "tag_address": {
+          "mb_address": 0,
+          "bit": 1,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        },
+        "unit": " ",
+        "value_type": 2
+      },
+      {
+        "name": "PompeRelevage_1_Fault",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 0,
+          "bit": 2,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+      {
+        "name": "PompeRelevage_1_Humidity",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 0,
+          "bit": 3,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+      {
+        "name": "PompeRelevage_2_Status",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 0,
+          "bit":  4,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+      {
+        "description": " ",
+        "enabled": true,
+        "logged": true,
+        "name": "PompeRelevage_2_Ready",
+        "tag_address": {
+          "mb_address": 0,
+          "bit": 5,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        },
+        "unit": " ",
+        "value_type": 2
+      },
+      {
+        "name": "PompeRelevage_2_Fault",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 0,
+          "bit": 6,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+      {
+        "name": "PompeRelevage_2_Humidity",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 0,
+          "bit": 7,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+      {
+        "name": "PompeRelevage_3_Status",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 0,
+          "bit":  8,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+      {
+        "description": " ",
+        "enabled": true,
+        "logged": true,
+        "name": "PompeRelevage_3_Ready",
+        "tag_address": {
+          "mb_address": 0,
+          "bit": 9,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        },
+        "unit": " ",
+        "value_type": 2
+      },
+      {
+        "name": "PompeRelevage_3_Fault",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 0,
+          "bit": 10,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+      {
+        "name": "PompeRelevage_3_Humidity",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 0,
+          "bit": 11,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+      {
+        "name": "P_I_LL",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 0,
+          "bit": 12,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "P_I_L",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 0,
+          "bit": 13,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+      {
+        "name": "P_I_H",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 0,
+          "bit": 14,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+      {
+        "name": "P_I_HH",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 0,
+          "bit": 15,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+      {
+        "name": "PompeRelevage_1_Auto",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 1,
+          "bit": 0,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+      {
+        "name": "PompeRelevage_2_Auto",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 1,
+          "bit": 1,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+      {
+        "name": "PompeRelevage_3_Auto",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 1,
+          "bit": 2,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+      {
+        "name": "PompeRelevage_ESD",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 1,
+          "bit": 3,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+      {
+        "name": "PompeRelevage_Reset",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 1,
+          "bit": 4,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+      {
+        "name": "PompeRelevage_EnablePumping",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 1,
+          "bit": 5,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+      {
+        "name": "Degrilleur_Status",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
         "tag_address": {
           "mb_address": 10,
+          "bit": 0,
           "ab_address": {
-            "tag": "AB_TAG"
+            "tag": "Temperature"
           },
           "s7_address": {
-            "db": 5,
-            "start": 12,
+            "db": 1,
+            "start": 0,
             "start_bit": 0
           }
         }
       },
       {
-        "name": "TAG_2",
-        "description": "Configured tag.",
-        "unit": "N/A",
-        "enabled": 0,
-        "logged": 1,
-        "value_type": 1,
+        "name": "Degrilleur_Ready",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
         "tag_address": {
-          "mb_address": 12,
+          "mb_address": 10,
+          "bit": 1,
           "ab_address": {
-            "tag": "AB_TAG"
+            "tag": "Temperature"
           },
           "s7_address": {
-            "db": 5,
-            "start": 12,
+            "db": 1,
+            "start": 0,
             "start_bit": 0
           }
         }
       },
       {
-        "name": "TAG_3",
-        "description": "Configured tag.",
-        "unit": "N/A",
-        "enabled": 0,
-        "logged": 1,
-        "value_type": 1,
+        "name": "Degrilleur_Fault",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
         "tag_address": {
-          "mb_address": 13,
+          "mb_address": 10,
+          "bit": 2,
           "ab_address": {
-            "tag": "AB_TAG"
+            "tag": "Temperature"
           },
           "s7_address": {
-            "db": 5,
-            "start": 12,
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+      {
+        "name": "Degrilleur_ESD",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 11,
+          "bit": 0,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+      {
+        "name": "Degrilleur_Reset",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 11,
+          "bit": 1,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+      {
+        "name": "Degrilleur_AutoMan",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 11,
+          "bit": 2,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+      {
+        "name": "Degrilleur_ManStart",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 11,
+          "bit": 3,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+      {
+        "name": "Comp1_CV",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 0,
+        "tag_address": {
+          "mb_address": 20,
+          "bit": 0,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+      {
+        "name": "Comp2_CV",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 0,
+        "tag_address": {
+          "mb_address": 21,
+          "bit": 0,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+      {
+        "name": "Comp3_CV",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 0,
+        "tag_address": {
+          "mb_address": 22,
+          "bit": 0,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+      {
+        "name": "Comp1_Fault",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 23,
+          "bit": 0,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+      {
+        "name": "Comp1_Run",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 23,
+          "bit": 1,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "Comp1_IsLead",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 23,
+          "bit": 2,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "Comp1_IsLag",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 23,
+          "bit": 3,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "Comp2_Fault",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 24,
+          "bit": 0,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+      {
+        "name": "Comp2_Run",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 24,
+          "bit": 1,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "Comp2_IsLead",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 24,
+          "bit": 2,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "Comp2_IsLag",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 24,
+          "bit": 3,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "Comp3_Fault",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 25,
+          "bit": 0,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+      {
+        "name": "Comp3_Run",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 25,
+          "bit": 1,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "Comp3_IsLead",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 25,
+          "bit": 2,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "Comp3_IsLag",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 25,
+          "bit": 3,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "CompAutoCycle",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 26,
+          "bit": 0,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "CompManRotate",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 26,
+          "bit": 1,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "Comp_ESD",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 26,
+          "bit": 2,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "Comp_LeadSpeed",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 0,
+        "tag_address": {
+          "mb_address": 27,
+          "bit": 0,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "Comp_MinLagSpeed",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 0,
+        "tag_address": {
+          "mb_address": 28,
+          "bit": 0,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "Oxygen1",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 0,
+        "tag_address": {
+          "mb_address": 29,
+          "bit": 0,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "Oxygen2",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 0,
+        "tag_address": {
+          "mb_address": 30,
+          "bit": 0,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "Oxygen_SP",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 0,
+        "tag_address": {
+          "mb_address": 31,
+          "bit": 0,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+      {
+        "name": "AeroMod_Start",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 26,
+          "bit": 3,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "Etage1CycleTimeOn",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 0,
+        "tag_address": {
+          "mb_address": 40,
+          "bit": 0,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "DenitrificationCycleTimeOn",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 0,
+        "tag_address": {
+          "mb_address": 41,
+          "bit": 0,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "DigesterCycleTimeOn",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 0,
+        "tag_address": {
+          "mb_address": 42,
+          "bit": 0,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "ClarifSoutirageBoueOn",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 0,
+        "tag_address": {
+          "mb_address": 43,
+          "bit": 0,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "ClarifSoutirageBoueOff",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 0,
+        "tag_address": {
+          "mb_address": 44,
+          "bit": 0,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "ClarifSoutirageBoueWaitTime",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 0,
+        "tag_address": {
+          "mb_address": 45,
+          "bit": 0,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "Sol_Bassin1Etage1_1",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 36,
+          "bit": 0,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "Sol_Bassin1Etage1_2",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 36,
+          "bit": 1,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "Sol_Bassin1Etage2_1",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 36,
+          "bit": 2,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "Sol_Bassin1Etage2_2",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 36,
+          "bit": 3,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "Sol_Bassin1Clarif",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 36,
+          "bit": 4,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "Sol_Bassin1Digest",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 36,
+          "bit": 5,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "Sol_Bassin1DigestLift",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 36,
+          "bit": 6,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "PompeBoue_1_Status",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 36,
+          "bit": 7,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "PompeBoue_2_Status",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 36,
+          "bit": 8,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "Sol_Bassin2Etage1_1",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 37,
+          "bit": 0,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "Sol_Bassin2Etage1_2",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 37,
+          "bit": 1,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "Sol_Bassin2Etage2_1",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 37,
+          "bit": 2,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "Sol_Bassin2Etage2_2",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 37,
+          "bit": 3,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "Sol_Bassin2Clarif",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 37,
+          "bit": 4,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "Sol_Bassin2Digest",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 37,
+          "bit": 5,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "Sol_Bassin2DigestLift",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 37,
+          "bit": 6,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "PompeBoue_3_Status",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 37,
+          "bit": 7,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "PompeBoue_4_Status",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 37,
+          "bit": 8,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "Bassin1Etage1_ManMode",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 38,
+          "bit": 0,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "Bassin1Etage1_Man1",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 38,
+          "bit": 1,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
+            "start_bit": 0
+          }
+        }
+      },
+
+      {
+        "name": "Bassin1Etage1_Man2",
+        "description": " ",
+        "unit": " ",
+        "enabled": true,
+        "logged": true,
+        "value_type": 2,
+        "tag_address": {
+          "mb_address": 38,
+          "bit": 2,
+          "ab_address": {
+            "tag": "Temperature"
+          },
+          "s7_address": {
+            "db": 1,
+            "start": 0,
             "start_bit": 0
           }
         }
       }
+
     ]
   },
   {
-
-    "name": "PLC_1",
-    "tk": "CL",
-    "protocol": 0,
-    "url": "http://127.0.0.1:8181/api/v3/write_lp?db=colossal&precision=second",
-    "token": "apiv3_VJSoTa7OaIRjYXweq0kNJY2gA2UlVcqh-knb8oOJoSpuU3QFfqrtlZk5NvJ-xviVJz8Pp0bSkjntbdBqGHFUKQ",
+    "name": "PLC_EIP",
+    "tk": "LK1:",
+    "protocol": 2,
     "logging": 0,
     "link_config": {
       "mb_tcp_config": {
-        "ip": "127.0.0.1",
-        "port": 5502
+        "ip": "192.168.1.20",
+        "port": 502
       },
       "mb_serial_config": {
-        "serial_port": "COM3",
-	"slave": 1,
-        "baudrate": 9600,
-        "parity": "N"
+        "serial_port": "COM4",
+        "baudrate": 19200,
+        "parity": "E"
       },
       "eip_config": {
-        "ip": "192.168.1.10"
+        "ip": "192.168.1.21",
+        "path": "1.0"
       },
       "s7_config": {
-        "ip": "192.168.0.1",
+        "ip": "192.168.1.22",
         "rack": 0,
-        "slot": 1
+        "slot": 2
       }
     },
     "tags": [
       {
-        "name": "TAG_0",
-        "description": "Configured tag.",
-        "unit": "N/A",
-        "enabled": 0,
-        "logged": 1,
-        "value_type": 0,
-        "tag_address": {
-          "mb_address": 8,
-          "ab_address": {
-            "tag": "AB_TAG"
-          },
-          "s7_address": {
-            "db": 5,
-            "start": 12,
-            "start_bit": 0
-          }
-        }
-      },
-      {
-        "name": "TAG_1",
-        "description": "Configured tag.",
-        "unit": "N/A",
-        "enabled": 0,
-        "logged": 1,
+        "name": "PIT-1003",
+        "description": "Motor running status",
+        "unit": "bool",
+        "enabled": true,
+        "logged": false,
         "value_type": 1,
         "tag_address": {
-          "mb_address": 10,
+          "mb_address": 2,
+          "bit":  0,
           "ab_address": {
-            "tag": "AB_TAG"
+            "tag": "AI_DATA[0].Scaled"
           },
           "s7_address": {
-            "db": 5,
-            "start": 12,
-            "start_bit": 0
-          }
-        }
-      },
-      {
-        "name": "TAG_2",
-        "description": "Configured tag.",
-        "unit": "N/A",
-        "enabled": 0,
-        "logged": 1,
-        "value_type": 1,
-        "tag_address": {
-          "mb_address": 12,
-          "ab_address": {
-            "tag": "AB_TAG"
-          },
-          "s7_address": {
-            "db": 5,
-            "start": 12,
-            "start_bit": 0
-          }
-        }
-      },
-      {
-        "name": "TAG_3",
-        "description": "Configured tag.",
-        "unit": "N/A",
-        "enabled": 0,
-        "logged": 1,
-        "value_type": 1,
-        "tag_address": {
-          "mb_address": 13,
-          "ab_address": {
-            "tag": "AB_TAG"
-          },
-          "s7_address": {
-            "db": 5,
-            "start": 12,
+            "db": 1,
+            "start": 2,
             "start_bit": 0
           }
         }

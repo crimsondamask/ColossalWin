@@ -20,6 +20,7 @@ inline void clearBit(uint16_t& v, int n) { v &= ~(1 << n); }
 inline void toggleBit(uint16_t& v, int n) { v ^= (1 << n); }
 inline bool testBit(uint16_t v, int n) { return (v >> n) & 1; }
 
+
 static uint32_t get_udint_s7(byte buffer[], int pos)
 {
 	uint32_t res;
@@ -118,7 +119,7 @@ Link* cl_new_link(char const* name, char const* tk, int id, int protocol, LinkCo
 	link->tag_count = tag_count;
 	link->is_error = true;
 	link->polling_type = LinkPollingType::Block;
-	link->polling_block_size = 25;
+	link->polling_block_size = 120;
 	memset(link->mb_registers_block, 0, sizeof(link->mb_registers_block));
 	link->poll_delay = 1000;
 	strcpy(link->err_msg, "The link is disconnected.");
@@ -1001,7 +1002,7 @@ int cl_read_tag(Link* link, int tag_id)
 
 			// Reset the error flag.
 			tag->is_error = false;
-			tag->tag_value.int_value = plc_tag_get_int16(tag->tag_addr.eip_tag_addr.eip_tag_ptr, 0);
+			tag->tag_value.int_value = plc_tag_get_int32(tag->tag_addr.eip_tag_addr.eip_tag_ptr, 0);
 			break;
 		}
 		case VALUE_BOOL: {
